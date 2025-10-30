@@ -1115,8 +1115,12 @@ class DatasetBase:
     def _prepare_fields_from_download(
         download_model: DownloadDataset,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
+
+        init_args["meta"] = download_model.scientificMetadata
+        _convert_download_fields_in_place(init_args, read_only)
+
+        return init_args, read_only
         init_args = {}
-        read_only = {}
         for field in DatasetBase._FIELD_SPEC:
             if field.read_only:
                 read_only["_" + field.name] = getattr(download_model, field.scicat_name)
@@ -1124,11 +1128,7 @@ class DatasetBase:
                 download_model, field.scicat_name
             ):  # TODO remove condition in API v4
                 init_args[field.name] = getattr(download_model, field.scicat_name)
-
-        init_args["meta"] = download_model.scientificMetadata
-        _convert_download_fields_in_place(init_args, read_only)
-
-        return init_args, read_only
+        read_only = {}
 
     @staticmethod
     def _convert_readonly_fields_in_place(read_only: dict[str, Any]) -> None:
