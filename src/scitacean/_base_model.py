@@ -276,10 +276,6 @@ def convert_download_to_user_model(
     """Construct user models from download models."""
     if download_model is None:
         return download_model
-    if isinstance(download_model, BaseModel):
-        if (user_type := download_model.user_model_type()) is None:
-            raise TypeError("Cannot convert to user model in this way.")
-        return user_type.from_download_model(download_model)
     return list(map(convert_download_to_user_model, download_model))
 
 
