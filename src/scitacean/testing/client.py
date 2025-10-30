@@ -169,7 +169,7 @@ class FakeClient(Client):
         return FakeClient(file_transfer=file_transfer)
 
 
-class FakeScicatClient(ScicatClient):
+class FakeScicatClient():
     """Mimics a ScicatClient, to be used by FakeClient."""
 
     def __init__(self, main_client: FakeClient) -> None:
