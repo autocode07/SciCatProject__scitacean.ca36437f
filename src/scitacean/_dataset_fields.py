@@ -907,9 +907,11 @@ class DatasetBase:
         self._license = license
 
     @property
-    def lifecycle(self) -> Lifecycle | None:
+    @property
+    def lifecycle(self) ->(Lifecycle | None):
         """Describes the current status of the dataset during its lifetime with respect to the storage handling systems."""
-        return self._lifecycle
+        """TODO: Implement this function"""
+        pass
 
     @property
     def name(self) -> str | None:
