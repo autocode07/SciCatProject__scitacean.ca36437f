@@ -284,14 +284,7 @@ class Dataset(DatasetBase):
             for field in Dataset.fields(read_only=True)
         }
         DatasetBase._convert_readonly_fields_in_place(read_only)
-        kwargs = {
-            **{
-                field.name: get_val(replacements, field.name)
-                for field in Dataset.fields(read_only=False)
-            },
-        }
         attachments = get_val(replacements, "attachments")
-        meta = get_val(replacements, "meta")
 
         if replacements or _read_only:
             raise TypeError(
@@ -304,7 +297,6 @@ class Dataset(DatasetBase):
         dset._orig_datablocks.extend(
             _orig_datablocks if _orig_datablocks is not None else self._orig_datablocks
         )
-        dset._attachments = list(attachments) if attachments is not None else None
         for key, val in read_only.items():
             setattr(dset, "_" + key, val)
         return dset
